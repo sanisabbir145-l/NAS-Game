@@ -12,26 +12,18 @@
       background-color: #F4F7F7;
       color: #1E293B;
     }
-    ::-webkit-scrollbar {
-      width: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #F4F7F7;
-    }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #F4F7F7; }
     ::-webkit-scrollbar-thumb {
       background: #CBD5E1;
       border-radius: 3px;
     }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #0D9488;
-    }
+    ::-webkit-scrollbar-thumb:hover { background: #0D9488; }
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .animate-fade-in {
-      animation: fadeIn 0.22s ease-out forwards;
-    }
+    .animate-fade-in { animation: fadeIn 0.22s ease-out forwards; }
     @keyframes modalPop {
       from { opacity: 0; transform: scale(0.95); }
       to { opacity: 1; transform: scale(1); }
@@ -39,29 +31,10 @@
     .animate-modal {
       animation: modalPop 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
-
-    /* Theme support */
-    body.dark-mode { background:#0b1220 !important; color:#e2e8f0 !important; }
-    body.dark-mode header, body.dark-mode .bg-white { background-color:#111827 !important; color:#e2e8f0 !important; border-color:#273449 !important; }
-    body.dark-mode [class*="bg-slate-50"], body.dark-mode [class*="bg-slate-100"] { background-color:#182235 !important; }
-    body.dark-mode [class*="text-slate-800"], body.dark-mode [class*="text-slate-700"], body.dark-mode [class*="text-slate-600"], body.dark-mode [class*="text-slate-500"] { color:#d5deea !important; }
-    body.dark-mode [class*="border-slate-200"], body.dark-mode [class*="border-slate-100"], body.dark-mode [class*="border-slate-300"] { border-color:#334155 !important; }
-    body.dark-mode input:not([type="file"]), body.dark-mode textarea, body.dark-mode select { background-color:#111827 !important; color:#e5edf7 !important; border-color:#334155 !important; }
-    body.dark-mode input::placeholder, body.dark-mode textarea::placeholder { color:#94a3b8 !important; }
-    body.dark-mode .bg-teal-50, body.dark-mode [class*="bg-teal-50"] { background-color:#123b3b !important; }
-    body.dark-mode [class*="text-teal-800"], body.dark-mode [class*="text-teal-900"] { color:#b9f2e7 !important; }
-    body.dark-mode .bg-amber-50 { background-color:#45351a !important; }
-    body.dark-mode .bg-sky-50 { background-color:#142f48 !important; }
-    body.dark-mode .bg-rose-50 { background-color:#44202b !important; }
-    body.dark-mode #bottomCreateWrapper { background:linear-gradient(to top,#0b1220,rgba(11,18,32,.9),transparent) !important; }
-    body.dark-mode #create-modal > div, body.dark-mode #delete-modal > div { background:#111827 !important; border-color:#334155 !important; }
-    body.dark-mode .bg-slate-800 { background-color:#1e293b !important; }
-    body.dark-mode .text-white { color:#fff !important; }
   </style>
 </head>
 <body class="min-h-screen pb-28 antialiased selection:bg-teal-100 selection:text-teal-900">
 
-  <!-- হেডার (সাদা ও টিল থিম) -->
   <header class="bg-white border-b border-slate-200/80 sticky top-0 z-20 shadow-[0_1px_3px_rgba(0,0,0,0.02)]">
     <div class="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between">
       <div class="flex items-center gap-2.5 cursor-pointer" onclick="goHome()">
@@ -75,22 +48,15 @@
           <p id="header-subtitle" class="text-xs text-slate-500">বিষয়ভিত্তিক MCQ ও CQ সংকলন</p>
         </div>
       </div>
-
-      <div class="flex items-center gap-2">
-        <button onclick="openSettings()" aria-label="Settings" title="Settings" class="w-9 h-9 flex items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition-colors">
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8a4 4 0 100 8 4 4 0 000-8zM19.4 15a1.7 1.7 0 00.3 1.9l.1.1-1.7 1.7-.1-.1a1.7 1.7 0 00-1.9-.3 1.7 1.7 0 00-1 1.5v.2h-2.4v-.2a1.7 1.7 0 00-1-1.5 1.7 1.7 0 00-1.9.3l-.1.1L7 17l.1-.1a1.7 1.7 0 00.3-1.9 1.7 1.7 0 00-1.5-1H5.7v-2.4h.2a1.7 1.7 0 001.5-1 1.7 1.7 0 00-.3-1.9L7 6.6 8.7 5l.1.1a1.7 1.7 0 001.9.3 1.7 1.7 0 001-1.5v-.2h2.4v.2a1.7 1.7 0 001 1.5 1.7 1.7 0 001.9-.3l.1-.1 1.7 1.7-.1.1a1.7 1.7 0 00-.3 1.9 1.7 1.7 0 001.5 1h.2v2.4h-.2a1.7 1.7 0 00-1.5 1z"/></svg>
-        </button>
-      <div class="flex items-center gap-2 bg-teal-50/80 border border-teal-100 px-3 py-1 rounded-full">      <div class="flex items-center gap-2 bg-teal-50/80 border border-teal-100 px-3 py-1 rounded-full">
+      <div class="flex items-center gap-2 bg-teal-50/80 border border-teal-100 px-3 py-1 rounded-full">
         <span class="w-2 h-2 rounded-full bg-teal-600"></span>
         <span id="header-badge" class="text-xs font-semibold text-teal-800">মোট ০টি বিষয়</span>
       </div>
     </div>
   </header>
 
-  <!-- মূল কন্টেইনার -->
   <main class="max-w-2xl mx-auto px-4 pt-4">
 
-    <!-- নেভিগেশন ও ব্রেডক্রাম্ব বার -->
     <div id="navBar" class="hidden mb-4 bg-white border border-slate-200/90 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2 shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
       <button onclick="goBack()" class="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-700 bg-teal-50 hover:bg-teal-100 px-3 py-1.5 rounded-lg transition-colors cursor-pointer shrink-0">
         <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
@@ -101,51 +67,32 @@
       <span id="breadcrumb" class="text-xs font-semibold text-slate-600 truncate"></span>
     </div>
 
-    <!-- ১. বিষয়সমূহ ভিউ (SUBJECTS VIEW) -->
     <div id="subjectsView">
       <div class="mb-3.5 relative">
-        <input 
-          type="text" 
-          id="subject-search" 
-          oninput="renderSubjects()"
-          placeholder="বিষয়ের নাম লিখে খুঁজুন..." 
-          class="w-full bg-white border border-slate-200 rounded-xl pl-9 pr-4 py-2 text-sm text-slate-700 placeholder-slate-400 focus:outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-600/10 transition-all"
-        />
+        <input type="text" id="subject-search" oninput="renderSubjects()" placeholder="বিষয়ের নাম লিখে খুঁজুন..." class="w-full bg-white border border-slate-200 rounded-xl pl-9 pr-4 py-2 text-sm text-slate-700 placeholder-slate-400 focus:outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-600/10 transition-all"/>
         <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
         </svg>
       </div>
-
       <div id="subjectsList" class="space-y-2"></div>
     </div>
 
-    <!-- ২. অধ্যায়সমূহ ভিউ (CHAPTERS VIEW - চিকন ও কম্প্যাক্ট বক্স) -->
     <div id="chaptersView" class="hidden">
       <div class="mb-3.5 relative">
-        <input 
-          type="text" 
-          id="chapter-search" 
-          oninput="renderChapters()"
-          placeholder="অধ্যায়ের নাম লিখে খুঁজুন..." 
-          class="w-full bg-white border border-slate-200 rounded-xl pl-9 pr-4 py-2 text-sm text-slate-700 placeholder-slate-400 focus:outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-600/10 transition-all"
-        />
+        <input type="text" id="chapter-search" oninput="renderChapters()" placeholder="অধ্যায়ের নাম লিখে খুঁজুন..." class="w-full bg-white border border-slate-200 rounded-xl pl-9 pr-4 py-2 text-sm text-slate-700 placeholder-slate-400 focus:outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-600/10 transition-all"/>
         <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
         </svg>
       </div>
-
       <div id="chaptersList" class="space-y-2"></div>
     </div>
 
-    <!-- ৩. অধ্যায় ড্যাশবোর্ড ভিউ (CHAPTER DASHBOARD VIEW) -->
     <div id="dashboardView" class="hidden animate-fade-in">
       <div class="bg-white border border-slate-200/90 rounded-xl p-4 mb-4 shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
         <h2 id="dashChapterTitle" class="text-base font-bold text-slate-800"></h2>
         <p class="text-xs text-slate-500 mt-0.5">নিচের যেকোনো একটি অপশন বেছে নিন</p>
       </div>
-
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-        <!-- See MCQ -->
         <div onclick="openSubView('seeMcq')" class="bg-white hover:bg-teal-50/40 border border-slate-200/90 hover:border-teal-400 rounded-xl p-3.5 flex items-center gap-3.5 cursor-pointer transition-all shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
           <div class="w-10 h-10 rounded-lg bg-teal-50 text-teal-600 border border-teal-100 flex items-center justify-center text-lg shrink-0">📖</div>
           <div class="min-w-0">
@@ -153,8 +100,6 @@
             <span id="mcqCountBadge" class="text-xs text-slate-500">০টি প্রশ্ন সংরক্ষিত</span>
           </div>
         </div>
-
-        <!-- See CQ -->
         <div onclick="openSubView('seeCq')" class="bg-white hover:bg-teal-50/40 border border-slate-200/90 hover:border-teal-400 rounded-xl p-3.5 flex items-center gap-3.5 cursor-pointer transition-all shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
           <div class="w-10 h-10 rounded-lg bg-teal-50 text-teal-600 border border-teal-100 flex items-center justify-center text-lg shrink-0">📝</div>
           <div class="min-w-0">
@@ -162,8 +107,6 @@
             <span id="cqCountBadge" class="text-xs text-slate-500">০টি সৃজনশীল সংরক্ষিত</span>
           </div>
         </div>
-
-        <!-- Quiz MCQ -->
         <div onclick="startMcqQuiz()" class="bg-white hover:bg-teal-50/40 border border-slate-200/90 hover:border-teal-400 rounded-xl p-3.5 flex items-center gap-3.5 cursor-pointer transition-all shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
           <div class="w-10 h-10 rounded-lg bg-amber-50 text-amber-600 border border-amber-100 flex items-center justify-center text-lg shrink-0">⏱️</div>
           <div class="min-w-0">
@@ -171,8 +114,6 @@
             <span class="text-xs text-slate-500">র‍্যান্ডম প্রশ্ন ও টাইমারসহ পরীক্ষা</span>
           </div>
         </div>
-
-        <!-- Quiz CQ -->
         <div onclick="openSubView('quizCq')" class="bg-white hover:bg-teal-50/40 border border-slate-200/90 hover:border-teal-400 rounded-xl p-3.5 flex items-center gap-3.5 cursor-pointer transition-all shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
           <div class="w-10 h-10 rounded-lg bg-sky-50 text-sky-600 border border-sky-100 flex items-center justify-center text-lg shrink-0">✍️</div>
           <div class="min-w-0">
@@ -180,8 +121,6 @@
             <span class="text-xs text-slate-500">সৃজনশীল প্রশ্ন অনুশীলন</span>
           </div>
         </div>
-
-        <!-- Create MCQ -->
         <div onclick="openSubView('createMcq')" class="bg-white hover:bg-teal-50/40 border border-teal-200 hover:border-teal-500 rounded-xl p-3.5 flex items-center gap-3.5 cursor-pointer transition-all shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
           <div class="w-10 h-10 rounded-lg bg-teal-600 text-white flex items-center justify-center text-lg shrink-0">➕</div>
           <div class="min-w-0">
@@ -189,8 +128,6 @@
             <span class="text-xs text-slate-500">নতুন বহুনির্বাচনি প্রশ্ন যোগ করুন</span>
           </div>
         </div>
-
-        <!-- Create CQ -->
         <div onclick="openSubView('createCq')" class="bg-white hover:bg-teal-50/40 border border-teal-200 hover:border-teal-500 rounded-xl p-3.5 flex items-center gap-3.5 cursor-pointer transition-all shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
           <div class="w-10 h-10 rounded-lg bg-teal-600 text-white flex items-center justify-center text-lg shrink-0">📌</div>
           <div class="min-w-0">
@@ -201,7 +138,6 @@
       </div>
     </div>
 
-    <!-- ৪. SEE MCQ VIEW -->
     <div id="seeMcqView" class="hidden bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-xs animate-fade-in">
       <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-100">
         <h3 class="text-base font-bold text-slate-800">সংরক্ষিত MCQ সমূহ</h3>
@@ -210,7 +146,6 @@
       <div id="mcqListContainer" class="space-y-3"></div>
     </div>
 
-    <!-- ৫. SEE CQ VIEW -->
     <div id="seeCqView" class="hidden bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-xs animate-fade-in">
       <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-100">
         <h3 class="text-base font-bold text-slate-800">সংরক্ষিত সৃজনশীল (CQ) সমূহ</h3>
@@ -219,7 +154,6 @@
       <div id="cqListContainer" class="space-y-3"></div>
     </div>
 
-    <!-- ৬. CREATE MCQ VIEW -->
     <div id="createMcqView" class="hidden bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-xs animate-fade-in">
       <h3 class="text-base font-bold text-slate-800 pb-3 mb-4 border-b border-slate-100">নতুন MCQ তৈরি করুন</h3>
       <div class="space-y-3.5">
@@ -228,9 +162,9 @@
           <input type="text" id="mcqQuestion" placeholder="প্রশ্নটি এখানে লিখুন..." class="w-full border border-slate-200 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:border-teal-600">
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">প্রশ্নের ছবি (ঐচ্ছিক):</label>
-          <input type="file" id="mcqImageInput" accept="image/*" onchange="previewQuestionImage('mcqImageInput','mcqImagePreview')" class="w-full text-xs border border-slate-200 rounded-xl p-2">
-          <div id="mcqImagePreview" class="hidden mt-2"></div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">প্রশ্নের চিত্র (ঐচ্ছিক):</label>
+          <input type="file" id="mcqImage" accept="image/*" class="w-full border border-slate-200 rounded-xl px-3.5 py-2 text-sm">
+          <img id="mcqImagePreview" class="hidden mt-2 max-h-48 rounded-lg border border-slate-200 object-contain" alt="MCQ চিত্র প্রিভিউ">
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <input type="text" id="opt0" placeholder="অপশন ক" class="w-full border border-slate-200 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:border-teal-600">
@@ -247,19 +181,12 @@
             <option value="3">অপশন ঘ</option>
           </select>
         </div>
-        <div class="border border-indigo-200 bg-indigo-50/60 rounded-xl p-3 space-y-2">
-          <label class="flex items-center gap-2 text-xs font-semibold text-indigo-800"><input type="checkbox" id="polyMcqMode" onchange="togglePolyMcqMode()" class="accent-indigo-600"> বহুপদী MCQ (একটি উদ্দীপক থেকে ২/৩টি প্রশ্ন)</label>
-          <div id="polyMcqFields" class="hidden space-y-3 pt-2">
-            <label class="block text-xs font-semibold text-slate-700">সবার জন্য একই উদ্দীপক:</label>
-            <textarea id="polyStimulus" rows="3" placeholder="উদ্দীপক লিখুন..." class="w-full border border-slate-200 rounded-xl px-3.5 py-2 text-sm"></textarea>
-            <label class="block text-xs font-semibold text-slate-700">উদ্দীপকের ছবি (ঐচ্ছিক):</label>
-            <input type="file" id="polyStimulusImage" accept="image/*" onchange="previewQuestionImage('polyStimulusImage','polyStimulusPreview')" class="w-full text-xs border border-slate-200 rounded-xl p-2">
-            <div id="polyStimulusPreview" class="hidden mt-2"></div>
-            <label class="block text-xs font-semibold text-slate-700">কতটি MCQ তৈরি করবেন?</label>
-            <select id="polyQuestionCount" onchange="renderPolyQuestionFields()" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm bg-white"><option value="2">২টি MCQ</option><option value="3">৩টি MCQ</option></select>
-            <div id="polyQuestionFields" class="space-y-3"></div>
-            <button type="button" onclick="savePolyMcqs()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold py-2.5 rounded-xl">💾 বহুপদী MCQ সেভ করুন</button>
-          </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">উত্তর ও কেন সঠিক (ব্যাখ্যা):</label>
+          <textarea id="mcqExplanation" rows="3" placeholder="সঠিক উত্তরটি কেন সঠিক তা লিখুন..." class="w-full border border-slate-200 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:border-teal-600"></textarea>
+          <label class="block text-xs font-semibold text-slate-700 mt-2 mb-1">ব্যাখ্যার চিত্র (ঐচ্ছিক):</label>
+          <input type="file" id="mcqExplanationImage" accept="image/*" class="w-full border border-slate-200 rounded-xl px-3.5 py-2 text-sm">
+          <img id="mcqExplanationImagePreview" class="hidden mt-2 max-h-48 rounded-lg border border-slate-200 object-contain" alt="উত্তরের ব্যাখ্যার চিত্র">
         </div>
         <div class="pt-2">
           <button onclick="saveMcq()" class="bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-sm transition-colors cursor-pointer">💾 MCQ সেভ করুন</button>
@@ -267,146 +194,33 @@
       </div>
     </div>
 
-    <!-- ৭. CREATE CQ VIEW -->
     <div id="createCqView" class="hidden bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-xs animate-fade-in">
       <h3 class="text-base font-bold text-slate-800 pb-3 mb-4 border-b border-slate-100">নতুন সৃজনশীল (CQ) তৈরি করুন</h3>
       <div class="space-y-3">
         <div>
           <label class="block text-xs font-semibold text-slate-700 mb-1">উদ্দীপক লিখুন:</label>
           <textarea id="cqStem" rows="3" placeholder="উদ্দীপকটি এখানে লিখুন..." class="w-full border border-slate-200 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:border-teal-600"></textarea>
-          <label class="block text-xs font-semibold text-slate-700 mt-2 mb-1">উদ্দীপকের ছবি (ঐচ্ছিক):</label>
-          <input type="file" id="cqImageInput" accept="image/*" onchange="previewQuestionImage('cqImageInput','cqImagePreview')" class="w-full text-xs border border-slate-200 rounded-xl p-2">
-          <div id="cqImagePreview" class="hidden mt-2"></div>
+          <label class="block text-xs font-semibold text-slate-700 mt-2 mb-1">উদ্দীপকের চিত্র (ঐচ্ছিক):</label>
+          <input type="file" id="cqStemImage" accept="image/*" class="w-full border border-slate-200 rounded-xl px-3.5 py-2 text-sm">
+          <img id="cqStemImagePreview" class="hidden mt-2 max-h-48 rounded-lg border border-slate-200 object-contain" alt="উদ্দীপকের চিত্র প্রিভিউ">
         </div>
         <input type="text" id="cqA" placeholder="ক) জ্ঞানমূলক প্রশ্ন..." class="w-full border border-slate-200 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:border-teal-600">
         <input type="text" id="cqB" placeholder="খ) অনুধাবনমূলক প্রশ্ন..." class="w-full border border-slate-200 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:border-teal-600">
         <input type="text" id="cqC" placeholder="গ) প্রয়োগমূলক প্রশ্ন..." class="w-full border border-slate-200 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:border-teal-600">
         <input type="text" id="cqD" placeholder="ঘ) উচ্চতর দক্ষতামূলক প্রশ্ন..." class="w-full border border-slate-200 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:border-teal-600">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">উত্তর ও কেন সঠিক (ব্যাখ্যা):</label>
+          <textarea id="cqExplanation" rows="4" placeholder="সৃজনশীল প্রশ্নের উত্তর ও ব্যাখ্যা লিখুন..." class="w-full border border-slate-200 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:border-teal-600"></textarea>
+          <label class="block text-xs font-semibold text-slate-700 mt-2 mb-1">উত্তরের ব্যাখ্যার চিত্র (ঐচ্ছিক):</label>
+          <input type="file" id="cqExplanationImage" accept="image/*" class="w-full border border-slate-200 rounded-xl px-3.5 py-2 text-sm">
+          <img id="cqExplanationImagePreview" class="hidden mt-2 max-h-48 rounded-lg border border-slate-200 object-contain" alt="CQ উত্তরের ব্যাখ্যার চিত্র">
+        </div>
         <div class="pt-2">
           <button onclick="saveCq()" class="bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-sm transition-colors cursor-pointer">💾 CQ সেভ করুন</button>
         </div>
       </div>
     </div>
-
-    <!-- ৮. QUIZ MCQ VIEW -->
-    <div id="quizMcqView" class="hidden bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-xs animate-fade-in">
-      <div class="bg-teal-50 border border-teal-200 text-teal-900 px-4 py-2.5 rounded-xl flex justify-between items-center mb-4 font-bold text-sm">
-        <span>📝 MCQ পরীক্ষা চলছে</span>
-        <span id="timerDisplay" class="bg-white px-2.5 py-1 rounded-lg border border-teal-200 text-teal-700">সময় বাকি: 00:00</span>
-      </div>
-      <div id="quizContainer" class="space-y-3.5"></div>
-      <button id="submitQuizBtn" onclick="submitQuiz()" class="w-full mt-4 bg-teal-600 hover:bg-teal-700 text-white font-semibold py-2.5 rounded-xl shadow-sm transition-colors cursor-pointer text-sm">পরীক্ষা শেষ করুন ও ফলাফল দেখুন</button>
-      <div id="quizResult" class="hidden mt-4 text-center p-5 bg-teal-50/70 border border-teal-200 rounded-xl"></div>
-    </div>
-
-    <!-- ৯. QUIZ CQ VIEW -->
-    <div id="quizCqView" class="hidden bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-xs animate-fade-in">
-      <div class="bg-teal-50 border border-teal-200 text-teal-900 px-4 py-2.5 rounded-xl flex justify-between items-center mb-4 font-semibold text-xs sm:text-sm">
-        <span>✍️ সৃজনশীল অনুশীলন</span>
-        <span class="text-teal-700">নিজে নিজে উত্তর লেখার চেষ্টা করুন</span>
-      </div>
-      <div id="quizCqContainer" class="space-y-3"></div>
-    </div>
-
-  </main>
-
-  <!-- নিচের ফ্লোটিং ক্রিয়েট বাটন (শুধুমাত্র বিষয় ও অধ্যায় পেজে দেখাবে) -->
-  <div id="bottomCreateWrapper" class="fixed bottom-0 inset-x-0 z-20 pointer-events-none pb-5 pt-8 bg-gradient-to-t from-[#F4F7F7] via-[#F4F7F7]/90 to-transparent">
-    <div class="max-w-2xl mx-auto px-4 flex justify-center pointer-events-auto">
-      <button 
-        id="bottomCreateBtn"
-        onclick="handleBottomCreateClick()" 
-        class="flex items-center gap-2 bg-teal-600 hover:bg-teal-700 active:scale-[0.98] text-white font-semibold px-6 py-3 rounded-full shadow-lg shadow-teal-600/30 transition-all cursor-pointer text-sm"
-      >
-        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
-        </svg>
-        <span id="bottomCreateText">নতুন বিষয় তৈরি করুন</span>
-      </button>
-    </div>
-  </div>
-
-  <!-- ==========================================
-       মডাল ১: নতুন বিষয় / অধ্যায় তৈরি বা এডিট
-  =========================================== -->
-  <div id="create-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 backdrop-blur-[2px] p-4">
-    <div class="bg-white w-full max-w-md rounded-2xl shadow-xl border border-slate-100 overflow-hidden animate-modal">
-      <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between bg-slate-50/70">
-        <h2 id="create-modal-title" class="text-base font-bold text-slate-800">নতুন অধ্যায় তৈরি করুন</h2>
-        <button onclick="closeCreateModal()" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg cursor-pointer">
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
-
-      <form onsubmit="submitCreateModal(event)" class="p-5 space-y-4">
-        <input type="hidden" id="edit-item-id" />
-        <div>
-          <label id="create-modal-label" class="block text-xs font-semibold text-slate-700 mb-1.5">নাম লিখুন <span class="text-rose-500">*</span></label>
-          <input 
-            type="text" 
-            id="create-modal-input" 
-            required 
-            placeholder="নাম লিখুন..." 
-            class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-600/15"
-          />
-        </div>
-
-        <div class="pt-1 flex items-center justify-end gap-2">
-          <button type="button" onclick="closeCreateModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer">বাতিল</button>
-          <button type="submit" class="px-5 py-2 rounded-xl text-xs font-semibold bg-teal-600 hover:bg-teal-700 text-white shadow-sm cursor-pointer">সংরক্ষণ করুন</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- ==========================================
-       মডাল ২: ডিলিট কনফার্মেশন পপ-আপ (ভুলবশত ডিলিট রোধে)
-  =========================================== -->
-  <div id="delete-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/45 backdrop-blur-[2px] p-4">
-    <div class="bg-white w-full max-w-sm rounded-2xl shadow-xl border border-slate-100 p-5 text-center animate-modal">
-      <div class="w-11 h-11 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center mx-auto mb-3 border border-rose-100">
-        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-        </svg>
-      </div>
-      
-      <h3 class="text-base font-bold text-slate-800">আপনি কি নিশ্চিত?</h3>
-      <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
-        "<span id="delete-item-title" class="font-semibold text-slate-700"></span>" স্থায়ীভাবে ডিলিট হয়ে যাবে। এটি আর ফিরিয়ে আনা যাবে না।
-      </p>
-
-      <div class="mt-5 grid grid-cols-2 gap-2.5">
-        <button onclick="closeDeleteModal()" class="w-full py-2 px-4 rounded-xl text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors cursor-pointer">
-          না, থাকুক
-        </button>
-        <button id="confirm-delete-btn" class="w-full py-2 px-4 rounded-xl text-xs font-semibold text-white bg-rose-600 hover:bg-rose-700 shadow-sm transition-colors cursor-pointer">
-          হ্যাঁ, ডিলিট করুন
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Settings modal: theme and credit only -->
-  <div id="settingsModal" onclick="closeSettingsOutside(event)" class="fixed inset-0 z-[60] hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
-    <div class="w-full max-w-sm bg-white border border-slate-200 rounded-2xl shadow-xl overflow-hidden animate-modal" onclick="event.stopPropagation()">
-      <div class="flex items-center justify-between p-4 border-b border-slate-100"><h3 class="font-bold text-slate-800">⚙️ Settings</h3><button onclick="closeSettings()" class="text-slate-400 p-1 rounded-lg">✕</button></div>
-      <div class="p-4 space-y-3"><p class="text-xs font-semibold text-slate-500">Appearance</p>
-        <button id="lightThemeBtn" onclick="setTheme('light')" class="w-full flex items-center justify-between p-3 rounded-xl border"><span>☀️ Light Mode</span><span>›</span></button>
-        <button id="darkThemeBtn" onclick="setTheme('dark')" class="w-full flex items-center justify-between p-3 rounded-xl border"><span>🌙 Dark Mode</span><span>›</span></button>
-      </div>
-      <div class="px-4 pb-4 pt-2 border-t border-slate-100 text-center"><p class="text-xs text-slate-400">Designed &amp; Developed by</p><p class="text-sm font-semibold text-teal-700 mt-1">Nafiul Alom Sani</p><p class="text-[10px] text-slate-400 mt-1">Made with care for learning.</p></div>
-    </div>
-  </div>
-
-  <!-- টোস্ট মেসেজ -->
-  <div id="toast" class="fixed top-16 right-4 z-50 hidden items-center gap-2 bg-slate-800 text-white text-xs font-medium px-4 py-2.5 rounded-xl shadow-lg">
-    <span class="w-2 h-2 rounded-full bg-teal-400"></span>
-    <span id="toast-message">সফলভাবে সম্পন্ন হয়েছে</span>
-  </div>
-
-  <script>
+    <script>
     // প্রাথমিক ডেটা
     const defaultData = [
       {
@@ -460,8 +274,7 @@
     let activeQuizQuestions = [];
     let userAnswers = {};
 
-    // ডিলিট কনফার্মেশন স্টেট
-    let pendingDelete = null; // { type: 'subject' | 'chapter' | 'mcq' | 'cq', idOrIndex }
+    let pendingDelete = null;
 
     function toBengaliNumber(num) {
       const digits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
@@ -483,40 +296,6 @@
       }, 2400);
     }
 
-
-    function compressQuestionImage(file) {
-      return new Promise((resolve) => {
-        if (!file || !file.type.startsWith('image/')) return resolve('');
-        const reader = new FileReader();
-        reader.onload = () => {
-          const img = new Image();
-          img.onload = () => {
-            const maxSide = 1200, scale = Math.min(1, maxSide / Math.max(img.width, img.height));
-            const canvas = document.createElement('canvas'); canvas.width = Math.max(1, Math.round(img.width*scale)); canvas.height = Math.max(1, Math.round(img.height*scale));
-            canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height); resolve(canvas.toDataURL('image/jpeg',0.72));
-          }; img.onerror=()=>resolve(''); img.src=reader.result;
-        }; reader.onerror=()=>resolve(''); reader.readAsDataURL(file);
-      });
-    }
-    function previewQuestionImage(inputId, previewId) {
-      const file=document.getElementById(inputId).files[0], box=document.getElementById(previewId);
-      if(!file){clearImagePreview(previewId);return;} if(!file.type.startsWith('image/')){alert('শুধু ছবি নির্বাচন করুন।');return;}
-      const url=URL.createObjectURL(file); box.innerHTML=`<img src="${url}" class="max-h-56 max-w-full rounded-lg border border-slate-200 object-contain"><button type="button" onclick="clearImagePreview('${previewId}')" class="mt-1 text-xs text-rose-600">ছবি সরান</button>`; box.classList.remove('hidden');
-    }
-    function clearImagePreview(previewId){const box=document.getElementById(previewId);if(box){box.innerHTML='';box.classList.add('hidden');}}
-
-    // Settings / appearance
-    function openSettings(){const m=document.getElementById('settingsModal');m.classList.remove('hidden');m.classList.add('flex');refreshThemeButtons();}
-    function closeSettings(){const m=document.getElementById('settingsModal');m.classList.add('hidden');m.classList.remove('flex');}
-    function setTheme(theme){document.body.classList.toggle('dark-mode',theme==='dark');localStorage.setItem('studyPortalTheme',theme);refreshThemeButtons();}
-    function refreshThemeButtons(){const theme=localStorage.getItem('studyPortalTheme')||'light';document.getElementById('lightThemeBtn').className='w-full flex items-center justify-between p-3 rounded-xl border '+(theme==='light'?'border-teal-500 bg-teal-50 text-teal-800':'border-slate-200 bg-white text-slate-700');document.getElementById('darkThemeBtn').className='w-full flex items-center justify-between p-3 rounded-xl border '+(theme==='dark'?'border-teal-500 bg-teal-50 text-teal-800':'border-slate-200 bg-white text-slate-700');}
-    (function(){if(localStorage.getItem('studyPortalTheme')==='dark')document.body.classList.add('dark-mode');})();
-    function togglePolyMcqMode(){const enabled=document.getElementById('polyMcqMode').checked;document.getElementById('polyMcqFields').classList.toggle('hidden',!enabled);if(enabled)renderPolyQuestionFields();}
-    function renderPolyQuestionFields(){const count=parseInt(document.getElementById('polyQuestionCount').value||2);const box=document.getElementById('polyQuestionFields');box.innerHTML=Array.from({length:count},(_,n)=>`<div class="rounded-xl border border-slate-200 bg-white p-3 space-y-2"><p class="text-xs font-bold text-indigo-700">MCQ ${toBengaliNumber(n+1)}</p><input id="polyQ${n}" placeholder="প্রশ্ন ${toBengaliNumber(n+1)} লিখুন" class="w-full border border-slate-200 rounded-lg p-2 text-sm"><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${[0,1,2,3].map(i=>`<input id="polyQ${n}opt${i}" placeholder="অপশন ${['ক','খ','গ','ঘ'][i]}" class="w-full border border-slate-200 rounded-lg p-2 text-sm">`).join('')}</div><select id="polyQ${n}ans" class="w-full border border-slate-200 rounded-lg p-2 text-sm bg-white"><option value="0">সঠিক: ক</option><option value="1">সঠিক: খ</option><option value="2">সঠিক: গ</option><option value="3">সঠিক: ঘ</option></select></div>`).join('');}
-    async function savePolyMcqs(){const stimulus=document.getElementById('polyStimulus').value.trim();const file=document.getElementById('polyStimulusImage').files[0];if(!stimulus&&!file)return alert('উদ্দীপক লিখুন অথবা ছবি যোগ করুন।');const count=parseInt(document.getElementById('polyQuestionCount').value);const records=[];for(let n=0;n<count;n++){const q=document.getElementById(`polyQ${n}`).value.trim(),options=[0,1,2,3].map(i=>document.getElementById(`polyQ${n}opt${i}`).value.trim()),ans=parseInt(document.getElementById(`polyQ${n}ans`).value);if(!q||options.some(x=>!x))return alert(`MCQ ${toBengaliNumber(n+1)}-এর প্রশ্ন ও চারটি অপশন পূরণ করুন।`);records.push({q,options,ans,sharedStimulus:stimulus,sharedStimulusImage:'',stimulusGroupId:''});}const image=file?await compressQuestionImage(file):'';const group='poly_'+Date.now();records.forEach(r=>{r.sharedStimulusImage=image;r.stimulusGroupId=group;});const chap=getCurrentChapter();chap.mcqs.push(...records);saveData();document.getElementById('polyStimulus').value='';document.getElementById('polyStimulusImage').value='';clearImagePreview('polyStimulusPreview');document.getElementById('polyMcqMode').checked=false;document.getElementById('polyMcqFields').classList.add('hidden');showToast(`${toBengaliNumber(count)}টি বহুপদী MCQ সেভ হয়েছে!`);goBack();}
-    function closeSettingsOutside(event){if(event.target.id==='settingsModal')closeSettings();}
-
-    // নেভিগেশন ও ভিউ কন্ট্রোল
     function showView(viewName) {
       clearInterval(timerInterval);
       const views = ['subjectsView', 'chaptersView', 'dashboardView', 'seeMcqView', 'seeCqView', 'createMcqView', 'createCqView', 'quizMcqView', 'quizCqView'];
@@ -576,7 +355,6 @@
       showView(prev);
     }
 
-    // ১. বিষয়সমূহ রেন্ডার (স্লিম বক্স)
     function renderSubjects() {
       const list = document.getElementById('subjectsList');
       const query = document.getElementById('subject-search').value.toLowerCase();
@@ -602,17 +380,12 @@
               </span>
             </div>
           </div>
-
           <div class="flex items-center gap-1 shrink-0">
             <button onclick="openEditItemModal('subject', '${sub.id}')" title="এডিট" class="p-1.5 text-slate-400 hover:text-teal-600 hover:bg-teal-50 rounded-lg transition-colors cursor-pointer">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-              </svg>
+              ✏️
             </button>
             <button onclick="askDelete('subject', '${sub.id}', '${sub.name.replace(/'/g, "\'")}')" title="ডিলিট" class="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors cursor-pointer">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-              </svg>
+              🗑️
             </button>
           </div>
         </div>
@@ -627,7 +400,6 @@
       showView('chapters');
     }
 
-    // ২. অধ্যায়সমূহ রেন্ডার (চিকন ও কম্প্যাক্ট বক্স)
     function renderChapters() {
       const sub = appData.find(s => s.id === currentSubjectId);
       const list = document.getElementById('chaptersList');
@@ -659,25 +431,14 @@
               </div>
             </div>
           </div>
-
           <div class="flex items-center gap-1 shrink-0">
-            <button onclick="openEditItemModal('chapter', '${chap.id}')" title="এডিট" class="p-1.5 text-slate-400 hover:text-teal-600 hover:bg-teal-50 rounded-lg transition-colors cursor-pointer">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-              </svg>
-            </button>
-            <button onclick="askDelete('chapter', '${chap.id}', '${chap.name.replace(/'/g, "\'")}')" title="ডিলিট" class="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors cursor-pointer">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-              </svg>
-            </button>
+            <button onclick="openEditItemModal('chapter', '${chap.id}')" title="এডিট" class="p-1.5 text-slate-400 hover:text-teal-600 hover:bg-teal-50 rounded-lg transition-colors cursor-pointer">✏️</button>
+            <button onclick="askDelete('chapter', '${chap.id}', '${chap.name.replace(/'/g, "\'")}')" title="ডিলিট" class="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors cursor-pointer">🗑️</button>
           </div>
         </div>
       `).join('');
     }
-
-    // নিচের ফ্লোটিং ক্রিয়েট বাটন হ্যান্ডলার
-    function handleBottomCreateClick() {
+          function handleBottomCreateClick() {
       const currentView = viewStack[viewStack.length - 1] || 'subjects';
       document.getElementById('edit-item-id').value = '';
       document.getElementById('create-modal-input').value = '';
@@ -759,7 +520,6 @@
       closeCreateModal();
     }
 
-    // ডিলিট কনফার্মেশন সিস্টেম
     function askDelete(type, idOrIndex, title) {
       pendingDelete = { type, idOrIndex };
       document.getElementById('delete-item-title').textContent = title;
@@ -807,7 +567,6 @@
       closeDeleteModal();
     });
 
-    // ৩. অধ্যায় ড্যাশবোর্ড
     function openDashboard(chapId, pushStack = true) {
       currentChapterId = chapId;
       if (pushStack) viewStack.push('dashboard');
@@ -833,23 +592,23 @@
       return sub.chapters.find(c => c.id === currentChapterId);
     }
 
-    // ৪. See & Create MCQ
+    // MCQ তালিকা
     function renderMcqList() {
       const chap = getCurrentChapter();
       const container = document.getElementById('mcqListContainer');
+
       if (chap.mcqs.length === 0) {
         container.innerHTML = '<p class="text-xs text-slate-500 text-center py-6">এখনো কোনো MCQ যোগ করা হয়নি।</p>';
         return;
       }
+
       container.innerHTML = chap.mcqs.map((m, idx) => `
         <div class="bg-slate-50/70 border border-slate-200/80 p-3.5 rounded-xl">
           <div class="flex justify-between items-start gap-2 mb-2.5">
             <strong class="text-sm text-slate-800">${toBengaliNumber(idx + 1)}. ${m.q}</strong>
             <button onclick="askDelete('mcq', ${idx}, 'প্রশ্ন #${toBengaliNumber(idx + 1)}')" class="text-xs font-semibold text-rose-600 hover:bg-rose-50 px-2 py-1 rounded-lg transition-colors cursor-pointer shrink-0">ডিলিট</button>
           </div>
-          ${m.sharedStimulus ? `<p class="text-xs text-slate-700 bg-white border border-slate-200 rounded-lg p-2 mb-2"><strong>উদ্দীপক:</strong> ${m.sharedStimulus}</p>` : ''}
-          ${m.sharedStimulusImage ? `<img src="${m.sharedStimulusImage}" alt="উদ্দীপকের ছবি" class="max-h-64 max-w-full rounded-lg border border-slate-200 my-2 object-contain">` : ''}
-          ${m.image ? `<img src="${m.image}" alt="প্রশ্নের ছবি" class="max-h-64 max-w-full rounded-lg border border-slate-200 my-2 object-contain">` : ''}
+          ${m.image ? `<img src="${m.image}" alt="MCQ চিত্র" class="max-h-56 object-contain rounded-lg border border-slate-200 bg-white mb-2">` : ''}
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
             ${m.options.map((opt, i) => `
               <div class="px-3 py-1.5 rounded-lg text-xs font-medium border ${i === m.ans ? 'bg-teal-50 border-teal-400 text-teal-900 font-semibold' : 'bg-white border-slate-200 text-slate-600'}">
@@ -857,8 +616,54 @@
               </div>
             `).join('')}
           </div>
+          <div class="mt-2">
+            <button onclick="toggleAnswer('mcq', ${idx})" class="text-xs font-bold text-teal-700 hover:text-teal-900 underline">ans.</button>
+            <div id="mcqAnswer_${idx}" class="hidden mt-2 p-3 bg-teal-50 border border-teal-100 rounded-lg text-xs text-slate-700">
+              ${m.explanation ? `<p class="whitespace-pre-wrap">${m.explanation}</p>${m.explanationImage ? `<img src="${m.explanationImage}" class="mt-2 max-h-56 object-contain rounded-lg border bg-white" alt="উত্তরের ব্যাখ্যার চিত্র">` : ''}` : 'Coming Soon'}
+            </div>
+          </div>
         </div>
       `).join('');
+    }
+
+    function readImageFile(inputId) {
+      return new Promise(resolve => {
+        const file = document.getElementById(inputId).files[0];
+        if (!file) return resolve('');
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => resolve('');
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function setupImagePreview(inputId, previewId) {
+      const input = document.getElementById(inputId);
+      input.addEventListener('change', () => {
+        const preview = document.getElementById(previewId);
+        const file = input.files[0];
+        if (!file) {
+          preview.src = '';
+          preview.classList.add('hidden');
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+          preview.src = reader.result;
+          preview.classList.remove('hidden');
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    setupImagePreview('mcqImage', 'mcqImagePreview');
+    setupImagePreview('cqStemImage', 'cqStemImagePreview');
+    setupImagePreview('mcqExplanationImage', 'mcqExplanationImagePreview');
+    setupImagePreview('cqExplanationImage', 'cqExplanationImagePreview');
+      
+    function toggleAnswer(type, idx) {
+      const panel = document.getElementById(`${type}Answer_${idx}`);
+      if (panel) panel.classList.toggle('hidden');
     }
 
     async function saveMcq() {
@@ -874,20 +679,26 @@
       if (!q || options.some(o => !o)) return alert('প্রশ্ন এবং চারটি অপশনই পূরণ করুন!');
 
       const chap = getCurrentChapter();
-      const imageFile = document.getElementById('mcqImageInput').files[0];
-      const image = imageFile ? await compressQuestionImage(imageFile) : '';
-      chap.mcqs.push({ q, options, ans, image });
+      const image = await readImageFile('mcqImage');
+      const explanation = document.getElementById('mcqExplanation').value.trim();
+      const explanationImage = await readImageFile('mcqExplanationImage');
+      chap.mcqs.push({ q, options, ans, image, explanation, explanationImage });
       saveData();
 
       document.getElementById('mcqQuestion').value = '';
-      document.getElementById('mcqImageInput').value = '';
-      clearImagePreview('mcqImagePreview');
+      document.getElementById('mcqImage').value = '';
+      document.getElementById('mcqExplanation').value = '';
+      document.getElementById('mcqExplanationImage').value = '';
+      document.getElementById('mcqExplanationImagePreview').src = '';
+      document.getElementById('mcqExplanationImagePreview').classList.add('hidden');
+      document.getElementById('mcqImagePreview').src = '';
+      document.getElementById('mcqImagePreview').classList.add('hidden');
       ['opt0', 'opt1', 'opt2', 'opt3'].forEach(id => document.getElementById(id).value = '');
       showToast('MCQ সফলভাবে সেভ হয়েছে!');
       goBack();
     }
 
-    // ৫. See & Create CQ
+    // CQ দেখানো ও সেভ করা
     function renderCqList() {
       const chap = getCurrentChapter();
       const container = document.getElementById('cqListContainer');
@@ -902,11 +713,17 @@
             <button onclick="askDelete('cq', ${idx}, 'সৃজনশীল #${toBengaliNumber(idx + 1)}')" class="text-xs font-semibold text-rose-600 hover:bg-rose-50 px-2 py-1 rounded-lg transition-colors cursor-pointer">ডিলিট</button>
           </div>
           <p class="text-slate-700 leading-relaxed bg-white p-2.5 rounded-lg border border-slate-200/70"><strong>উদ্দীপক:</strong> ${c.stem}</p>
-          ${c.image ? `<img src="${c.image}" alt="উদ্দীপকের ছবি" class="max-h-72 max-w-full rounded-lg border border-slate-200 my-2 object-contain">` : ''}
+          ${c.image ? `<img src="${c.image}" alt="উদ্দীপকের চিত্র" class="max-h-64 object-contain rounded-lg border border-slate-200 bg-white">` : ''}
           <p class="text-slate-700"><strong>ক)</strong> ${c.a}</p>
           <p class="text-slate-700"><strong>খ)</strong> ${c.b}</p>
           <p class="text-slate-700"><strong>গ)</strong> ${c.c}</p>
           <p class="text-slate-700"><strong>ঘ)</strong> ${c.d}</p>
+          <div class="pt-1">
+            <button onclick="toggleAnswer('cq', ${idx})" class="text-xs font-bold text-teal-700 underline">ans.</button>
+            <div id="cqAnswer_${idx}" class="hidden mt-2 p-3 bg-teal-50 border border-teal-100 rounded-lg text-xs text-slate-700">
+              ${c.explanation ? `<p class="whitespace-pre-wrap">${c.explanation}</p>${c.explanationImage ? `<img src="${c.explanationImage}" class="mt-2 max-h-56 object-contain rounded-lg border bg-white" alt="CQ উত্তরের ব্যাখ্যার চিত্র">` : ''}` : 'Coming Soon'}
+            </div>
+          </div>
         </div>
       `).join('');
     }
@@ -918,22 +735,28 @@
       const c = document.getElementById('cqC').value.trim();
       const d = document.getElementById('cqD').value.trim();
 
-      const imageFile = document.getElementById('cqImageInput').files[0];
-      if ((!stem && !imageFile) || !a || !b || !c || !d) return alert('উদ্দীপক (লেখা অথবা ছবি) এবং ক, খ, গ, ঘ প্রশ্ন পূরণ করুন!');
-      const image = imageFile ? await compressQuestionImage(imageFile) : '';
+      if (!stem || !a || !b || !c || !d) return alert('সবগুলো ঘর পূরণ করুন!');
 
       const chap = getCurrentChapter();
-      chap.cqs.push({ stem, image, a, b, c, d });
+      const image = await readImageFile('cqStemImage');
+      const explanation = document.getElementById('cqExplanation').value.trim();
+      const explanationImage = await readImageFile('cqExplanationImage');
+      chap.cqs.push({ stem, a, b, c, d, image, explanation, explanationImage });
       saveData();
 
+      document.getElementById('cqStemImage').value = '';
+      document.getElementById('cqExplanation').value = '';
+      document.getElementById('cqExplanationImage').value = '';
+      document.getElementById('cqExplanationImagePreview').src = '';
+      document.getElementById('cqExplanationImagePreview').classList.add('hidden');
+      document.getElementById('cqStemImagePreview').src = '';
+      document.getElementById('cqStemImagePreview').classList.add('hidden');
       ['cqStem', 'cqA', 'cqB', 'cqC', 'cqD'].forEach(id => document.getElementById(id).value = '');
-      document.getElementById('cqImageInput').value = '';
-      clearImagePreview('cqImagePreview');
       showToast('সৃজনশীল প্রশ্ন সফলভাবে সেভ হয়েছে!');
       goBack();
     }
 
-    // ৬. Random MCQ Quiz with Timer
+    // MCQ কুইজ
     function startMcqQuiz() {
       const chap = getCurrentChapter();
       if (chap.mcqs.length === 0) {
@@ -951,13 +774,11 @@
       const container = document.getElementById('quizContainer');
       container.innerHTML = activeQuizQuestions.map((m, qIdx) => `
         <div class="bg-slate-50/70 border border-slate-200/80 p-3.5 rounded-xl">
-          ${m.sharedStimulus ? `<p class="mb-2 text-xs text-slate-700 bg-white border border-slate-200 rounded-lg p-2"><strong>উদ্দীপক:</strong> ${m.sharedStimulus}</p>` : ''}
-          ${m.sharedStimulusImage ? `<img src="${m.sharedStimulusImage}" alt="উদ্দীপক" class="max-h-64 max-w-full rounded-lg border border-slate-200 mb-2 object-contain">` : ''}
-          ${m.image ? `<img src="${m.image}" alt="প্রশ্নের ছবি" class="max-h-64 max-w-full rounded-lg border border-slate-200 mb-2 object-contain">` : ''}
           <p class="mb-2.5 text-sm font-bold text-slate-800">${toBengaliNumber(qIdx + 1)}. ${m.q}</p>
+          ${m.image ? `<img src="${m.image}" alt="প্রশ্নের চিত্র" class="max-h-56 object-contain rounded-lg border border-slate-200 bg-white mb-2">` : ''}
           <div class="space-y-2">
             ${m.options.map((opt, oIdx) => `
-              <button id="q_${qIdx}_opt_${oIdx}" onclick="selectOption(${qIdx}, ${oIdx})" class="quiz-opt w-full text-left px-3.5 py-2 bg-white border border-slate-200 hover:border-teal-500 rounded-lg text-xs sm:text-sm text-slate-700 transition-all cursor-pointer">
+              <button id="q_${qIdx}_opt_${oIdx}" onclick="selectOption(${qIdx}, ${oIdx})" class="quiz-opt w-full text-left px-3.5 py-2 bg-white border border-slate-200 hover:border-teal-500 rounded-lg text-xs sm:text-sm text-slate-700 cursor-pointer">
                 ${['ক', 'খ', 'গ', 'ঘ'][oIdx]}) ${opt}
               </button>
             `).join('')}
@@ -1023,11 +844,11 @@
       resBox.innerHTML = `
         <h3 class="text-base font-bold text-slate-800">🎉 পরীক্ষা সম্পন্ন হয়েছে!</h3>
         <p class="text-lg font-bold my-2 text-teal-700">আপনার স্কোর: ${toBengaliNumber(score)} / ${toBengaliNumber(activeQuizQuestions.length)}</p>
-        <button onclick="startMcqQuiz()" class="mt-2 bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold px-5 py-2.5 rounded-xl cursor-pointer">আবার পরীক্ষা দিন</button>
+        <button onclick="startMcqQuiz()" class="mt-2 bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold px-5 py-2.5 rounded-xl">আবার পরীক্ষা দিন</button>
       `;
     }
 
-    // ৭. Quiz CQ View
+    // CQ কুইজ দেখানো
     function renderCqQuiz() {
       const chap = getCurrentChapter();
       const container = document.getElementById('quizCqContainer');
@@ -1040,6 +861,7 @@
         <div class="bg-slate-50/70 border border-slate-200/80 p-3.5 rounded-xl text-xs sm:text-sm space-y-1.5">
           <span class="inline-block bg-teal-100 text-teal-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full mb-1">প্রশ্ন #${toBengaliNumber(idx + 1)}</span>
           <p class="text-slate-700 leading-relaxed bg-white p-2.5 rounded-lg border border-slate-200/70"><strong>উদ্দীপক:</strong> ${c.stem}</p>
+          ${c.image ? `<img src="${c.image}" alt="উদ্দীপকের চিত্র" class="max-h-64 object-contain rounded-lg border border-slate-200 bg-white">` : ''}
           <p class="text-slate-700"><strong>ক)</strong> ${c.a}</p>
           <p class="text-slate-700"><strong>খ)</strong> ${c.b}</p>
           <p class="text-slate-700"><strong>গ)</strong> ${c.c}</p>
@@ -1048,13 +870,13 @@
       `).join('');
     }
 
-    // মডালের বাইরে ক্লিক করলে বন্ধ হওয়া
+    // মডালের বাইরে ক্লিক করলে বন্ধ হবে
     window.addEventListener('click', (e) => {
       if (e.target === document.getElementById('create-modal')) closeCreateModal();
       if (e.target === document.getElementById('delete-modal')) closeDeleteModal();
     });
 
-    // অ্যাপ চালু করা
+    // অ্যাপ চালু
     renderSubjects();
     showView('subjects');
   </script>
