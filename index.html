@@ -142,11 +142,11 @@
         </div>
 
         <!-- Quiz MCQ -->
-        <div onclick="startMcqQuiz()" class="bg-white hover:bg-teal-50/40 border border-slate-200/90 hover:border-teal-400 rounded-xl p-3.5 flex items-center gap-3.5 cursor-pointer transition-all shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
+        <div onclick="openQuizSetup()" class="bg-white hover:bg-teal-50/40 border border-slate-200/90 hover:border-teal-400 rounded-xl p-3.5 flex items-center gap-3.5 cursor-pointer transition-all shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
           <div class="w-10 h-10 rounded-lg bg-amber-50 text-amber-600 border border-amber-100 flex items-center justify-center text-lg shrink-0">⏱️</div>
           <div class="min-w-0">
             <h4 class="text-sm font-bold text-slate-800">MCQ কুইজ</h4>
-            <span class="text-xs text-slate-500">র‍্যান্ডম প্রশ্ন ও টাইমারসহ পরীক্ষা</span>
+            <span class="text-xs text-slate-500">প্রশ্ন সংখ্যা ও সময় নির্বাচন করে পরীক্ষা</span>
           </div>
         </div>
 
@@ -276,15 +276,64 @@
       </div>
     </div>
 
-    <!-- ৮. QUIZ MCQ VIEW -->
+    <!-- ৮. QUIZ MCQ VIEW (সেটআপ + পরীক্ষা + ফলাফল ও ans.) -->
     <div id="quizMcqView" class="hidden bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-xs animate-fade-in">
-      <div class="bg-teal-50 border border-teal-200 text-teal-900 px-4 py-2.5 rounded-xl flex justify-between items-center mb-4 font-bold text-sm">
-        <span>📝 MCQ পরীক্ষা চলছে</span>
-        <span id="timerDisplay" class="bg-white px-2.5 py-1 rounded-lg border border-teal-200 text-teal-700">সময় বাকি: 00:00</span>
+      <!-- কুইজ সেটআপ স্ক্রিন -->
+      <div id="quizSetupPanel" class="space-y-4">
+        <div class="border-b border-slate-100 pb-3">
+          <h3 class="text-base font-bold text-slate-800">⏱️ MCQ কুইজ সেটআপ</h3>
+          <p id="quizAvailableInfo" class="text-xs text-slate-500 mt-0.5">মোট প্রশ্ন উপলব্ধ: ০টি</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div class="bg-slate-50/80 border border-slate-200/80 rounded-xl p-3.5">
+            <label for="quizQuestionCount" class="block text-xs font-bold text-slate-700 mb-1.5">কতগুলো MCQ-এর উপর কুইজ দিবেন?</label>
+            <input 
+              type="number" 
+              id="quizQuestionCount" 
+              min="1" 
+              value="5"
+              oninput="syncDefaultQuizTimer()"
+              class="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-sm font-semibold text-slate-800 focus:outline-none focus:border-teal-600"
+            />
+            <div id="quickCountBtns" class="flex flex-wrap gap-1.5 mt-2"></div>
+          </div>
+
+          <div class="bg-slate-50/80 border border-slate-200/80 rounded-xl p-3.5">
+            <label for="quizTimeMinutes" class="block text-xs font-bold text-slate-700 mb-1.5">টাইমার নির্বাচন করুন (মিনিট):</label>
+            <input 
+              type="number" 
+              id="quizTimeMinutes" 
+              min="1" 
+              step="1"
+              value="3"
+              class="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-sm font-semibold text-slate-800 focus:outline-none focus:border-teal-600"
+            />
+            <div class="flex flex-wrap gap-1.5 mt-2">
+              <button type="button" onclick="setQuizMinutes(1)" class="px-2.5 py-1 text-[11px] font-semibold bg-white hover:bg-teal-50 text-slate-700 hover:text-teal-700 border border-slate-200 rounded-lg cursor-pointer">১ মি.</button>
+              <button type="button" onclick="setQuizMinutes(3)" class="px-2.5 py-1 text-[11px] font-semibold bg-white hover:bg-teal-50 text-slate-700 hover:text-teal-700 border border-slate-200 rounded-lg cursor-pointer">৩ মি.</button>
+              <button type="button" onclick="setQuizMinutes(5)" class="px-2.5 py-1 text-[11px] font-semibold bg-white hover:bg-teal-50 text-slate-700 hover:text-teal-700 border border-slate-200 rounded-lg cursor-pointer">৫ মি.</button>
+              <button type="button" onclick="setQuizMinutes(10)" class="px-2.5 py-1 text-[11px] font-semibold bg-white hover:bg-teal-50 text-slate-700 hover:text-teal-700 border border-slate-200 rounded-lg cursor-pointer">১০ মি.</button>
+              <button type="button" onclick="setQuizMinutes(15)" class="px-2.5 py-1 text-[11px] font-semibold bg-white hover:bg-teal-50 text-slate-700 hover:text-teal-700 border border-slate-200 rounded-lg cursor-pointer">১৫ মি.</button>
+            </div>
+          </div>
+        </div>
+
+        <button onclick="beginConfiguredQuiz()" class="w-full bg-teal-600 hover:bg-teal-700 text-white font-semibold py-2.5 rounded-xl shadow-sm transition-colors cursor-pointer text-sm">
+          🚀 কুইজ শুরু করুন
+        </button>
       </div>
-      <div id="quizContainer" class="space-y-3.5"></div>
-      <button id="submitQuizBtn" onclick="submitQuiz()" class="w-full mt-4 bg-teal-600 hover:bg-teal-700 text-white font-semibold py-2.5 rounded-xl shadow-sm transition-colors cursor-pointer text-sm">পরীক্ষা শেষ করুন ও ফলাফল দেখুন</button>
-      <div id="quizResult" class="hidden mt-4 text-center p-5 bg-teal-50/70 border border-teal-200 rounded-xl"></div>
+
+      <!-- চলমান কুইজ স্ক্রিন -->
+      <div id="quizRunningPanel" class="hidden">
+        <div class="bg-teal-50 border border-teal-200 text-teal-900 px-4 py-2.5 rounded-xl flex justify-between items-center mb-4 font-bold text-sm">
+          <span id="quizStatusLabel">📝 MCQ পরীক্ষা চলছে</span>
+          <span id="timerDisplay" class="bg-white px-2.5 py-1 rounded-lg border border-teal-200 text-teal-700">সময় বাকি: 00:00</span>
+        </div>
+        <div id="quizContainer" class="space-y-3.5"></div>
+        <button id="submitQuizBtn" onclick="submitQuiz()" class="w-full mt-4 bg-teal-600 hover:bg-teal-700 text-white font-semibold py-2.5 rounded-xl shadow-sm transition-colors cursor-pointer text-sm">পরীক্ষা শেষ করুন ও ফলাফল দেখুন</button>
+        <div id="quizResult" class="hidden mt-4 text-center p-5 bg-teal-50/70 border border-teal-200 rounded-xl"></div>
+      </div>
     </div>
 
     <!-- ৯. QUIZ CQ VIEW -->
@@ -952,8 +1001,8 @@
       goBack();
     }
 
-    // ৬. Random MCQ Quiz with Timer
-    function startMcqQuiz() {
+    // ৬. Configurable MCQ Quiz with Timer & Post-Quiz ans.
+    function openQuizSetup() {
       const chap = getCurrentChapter();
       if (chap.mcqs.length === 0) {
         return alert('এই অধ্যায়ে কোনো MCQ নেই! আগে "তৈরি করুন (MCQ)" থেকে প্রশ্ন যোগ করুন।');
@@ -961,16 +1010,68 @@
 
       viewStack.push('quizMcq');
       showView('quizMcq');
+
+      document.getElementById('quizSetupPanel').classList.remove('hidden');
+      document.getElementById('quizRunningPanel').classList.add('hidden');
+
+      const total = chap.mcqs.length;
+      document.getElementById('quizAvailableInfo').textContent = `এই অধ্যায়ে মোট ${toBengaliNumber(total)}টি MCQ সংরক্ষিত আছে`;
+
+      const countInput = document.getElementById('quizQuestionCount');
+      countInput.max = total;
+      countInput.value = Math.min(10, total);
+      syncDefaultQuizTimer();
+
+      const presets = [5, 10, 20, total].filter((v, idx, arr) => v >= 1 && v <= total && arr.indexOf(v) === idx);
+      document.getElementById('quickCountBtns').innerHTML = presets.map(v => `
+        <button type="button" onclick="setQuizQuestionCount(${v})" class="px-2.5 py-1 text-[11px] font-semibold bg-white hover:bg-teal-50 text-slate-700 hover:text-teal-700 border border-slate-200 rounded-lg cursor-pointer">
+          ${v === total ? `সবগুলো (${toBengaliNumber(v)})` : `${toBengaliNumber(v)}টি`}
+        </button>
+      `).join('');
+    }
+
+    function setQuizQuestionCount(val) {
+      document.getElementById('quizQuestionCount').value = val;
+      syncDefaultQuizTimer();
+    }
+
+    function setQuizMinutes(min) {
+      document.getElementById('quizTimeMinutes').value = min;
+    }
+
+    function syncDefaultQuizTimer() {
+      const count = parseInt(document.getElementById('quizQuestionCount').value, 10) || 1;
+      document.getElementById('quizTimeMinutes').value = Math.max(1, Math.ceil(count * 0.5));
+    }
+
+    function beginConfiguredQuiz() {
+      const chap = getCurrentChapter();
+      const total = chap.mcqs.length;
+      if (total === 0) return;
+
+      let reqCount = parseInt(document.getElementById('quizQuestionCount').value, 10);
+      let reqMinutes = parseFloat(document.getElementById('quizTimeMinutes').value);
+
+      if (!reqCount || reqCount < 1) reqCount = 1;
+      if (reqCount > total) reqCount = total;
+      if (!reqMinutes || reqMinutes <= 0) reqMinutes = 1;
+
+      document.getElementById('quizSetupPanel').classList.add('hidden');
+      document.getElementById('quizRunningPanel').classList.remove('hidden');
       document.getElementById('quizResult').classList.add('hidden');
       document.getElementById('submitQuizBtn').classList.remove('hidden');
+      document.getElementById('quizStatusLabel').textContent = `📝 MCQ পরীক্ষা চলছে (${toBengaliNumber(reqCount)}টি প্রশ্ন)`;
 
-      activeQuizQuestions = [...chap.mcqs].sort(() => Math.random() - 0.5);
+      activeQuizQuestions = [...chap.mcqs].sort(() => Math.random() - 0.5).slice(0, reqCount);
       userAnswers = {};
 
       const container = document.getElementById('quizContainer');
       container.innerHTML = activeQuizQuestions.map((m, qIdx) => `
-        <div class="bg-slate-50/70 border border-slate-200/80 p-3.5 rounded-xl">
-          <p class="mb-2.5 text-sm font-bold text-slate-800">${toBengaliNumber(qIdx + 1)}. ${m.q}</p>
+        <div id="quizCard_${qIdx}" class="bg-slate-50/70 border border-slate-200/80 p-3.5 rounded-xl transition-all">
+          <div class="flex items-start justify-between gap-2 mb-2.5">
+            <p class="text-sm font-bold text-slate-800">${toBengaliNumber(qIdx + 1)}. ${m.q}</p>
+            <span id="quizStatusBadge_${qIdx}" class="hidden shrink-0 text-[11px] font-bold px-2 py-0.5 rounded-full"></span>
+          </div>
           ${m.image ? `<img src="${m.image}" alt="প্রশ্নের চিত্র" class="max-h-56 object-contain rounded-lg border border-slate-200 bg-white mb-2">` : ''}
           <div class="space-y-2">
             ${m.options.map((opt, oIdx) => `
@@ -979,10 +1080,16 @@
               </button>
             `).join('')}
           </div>
+          <div id="quizAnsWrapper_${qIdx}" class="hidden mt-2.5 flex justify-end">
+            <button type="button" onclick="toggleAnswer('quiz', ${qIdx})" class="text-[11px] font-bold text-teal-700 bg-teal-50 hover:bg-teal-100 border border-teal-200/80 px-2.5 py-0.5 rounded-md transition-colors cursor-pointer">ans.</button>
+          </div>
+          <div id="quizAnswer_${qIdx}" class="hidden mt-2 p-3 bg-teal-50/80 border border-teal-200/70 rounded-lg text-xs text-slate-700">
+            ${renderAnswerContent(m, 'কুইজ উত্তরের ব্যাখ্যার চিত্র')}
+          </div>
         </div>
       `).join('');
 
-      let timeLeft = activeQuizQuestions.length * 30;
+      let timeLeft = Math.round(reqMinutes * 60);
       updateTimerDisplay(timeLeft);
       timerInterval = setInterval(() => {
         timeLeft--;
@@ -995,8 +1102,9 @@
     }
 
     function updateTimerDisplay(sec) {
-      const m = String(Math.floor(sec / 60)).padStart(2, '0');
-      const s = String(sec % 60).padStart(2, '0');
+      const safeSec = Math.max(0, sec);
+      const m = String(Math.floor(safeSec / 60)).padStart(2, '0');
+      const s = String(safeSec % 60).padStart(2, '0');
       document.getElementById('timerDisplay').textContent = `সময় বাকি: ${toBengaliNumber(m)}:${toBengaliNumber(s)}`;
     }
 
@@ -1015,11 +1123,28 @@
     function submitQuiz() {
       clearInterval(timerInterval);
       document.getElementById('submitQuizBtn').classList.add('hidden');
+      document.getElementById('quizStatusLabel').textContent = '✅ পরীক্ষা সম্পন্ন হয়েছে';
       let score = 0;
 
       activeQuizQuestions.forEach((m, qIdx) => {
         const selected = userAnswers[qIdx];
-        if (selected === m.ans) score++;
+        const isCorrect = selected === m.ans;
+        if (isCorrect) score++;
+
+        const badge = document.getElementById(`quizStatusBadge_${qIdx}`);
+        if (badge) {
+          badge.classList.remove('hidden');
+          if (isCorrect) {
+            badge.textContent = 'সঠিক';
+            badge.className = 'shrink-0 text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
+          } else {
+            badge.textContent = selected === undefined ? 'উত্তর দেওয়া হয়নি' : 'ভুল';
+            badge.className = 'shrink-0 text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800';
+          }
+        }
+
+        const ansWrapper = document.getElementById(`quizAnsWrapper_${qIdx}`);
+        if (ansWrapper) ansWrapper.classList.remove('hidden');
 
         for (let i = 0; i < 4; i++) {
           const btn = document.getElementById(`q_${qIdx}_opt_${i}`);
@@ -1040,8 +1165,15 @@
       resBox.innerHTML = `
         <h3 class="text-base font-bold text-slate-800">🎉 পরীক্ষা সম্পন্ন হয়েছে!</h3>
         <p class="text-lg font-bold my-2 text-teal-700">আপনার স্কোর: ${toBengaliNumber(score)} / ${toBengaliNumber(activeQuizQuestions.length)}</p>
-        <button onclick="startMcqQuiz()" class="mt-2 bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold px-5 py-2.5 rounded-xl cursor-pointer">আবার পরীক্ষা দিন</button>
+        <p class="text-xs text-slate-600 mb-3">প্রতিটি প্রশ্নের নিচে <strong>ans.</strong> বাটনে ক্লিক করে উত্তর ও ব্যাখ্যা দেখতে পারবেন।</p>
+        <button onclick="reopenQuizSetup()" class="bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold px-5 py-2.5 rounded-xl cursor-pointer">আবার পরীক্ষা দিন</button>
       `;
+    }
+
+    function reopenQuizSetup() {
+      clearInterval(timerInterval);
+      document.getElementById('quizSetupPanel').classList.remove('hidden');
+      document.getElementById('quizRunningPanel').classList.add('hidden');
     }
 
     // ৭. Quiz CQ View
